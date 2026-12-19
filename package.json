@@ -1,0 +1,9 @@
+{
+  "name": "tiaotiao-english",
+  "private": true,
+  "scripts": {"start": "node server.cjs", "speech-check": "node speech.cjs"},
+  "dependencies": {
+    "@azure/identity": "4.14.1",
+    "microsoft-cognitiveservices-speech-sdk": "1.53.0"
+  }
+}
