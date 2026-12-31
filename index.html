@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="style.css">
 <header><div class="bar">
 <div class="logo"><img src="cat.svg" alt="">Tiaotiao<span>English</span></div>
-<nav><button data-view="0" data-icon="book">每日练习</button><button data-view="1" data-icon="map">关卡地图</button><button data-view="2" data-icon="mark">错题本</button></nav>
+<nav><button data-view="3" data-icon="tiles">首页</button><button data-view="4" data-icon="book">背单词</button><button data-view="0" data-icon="pen">练句子</button><button data-view="5" data-icon="mark">生词本</button><button data-view="2">错题本</button></nav>
 <div class="stats"><span id="score"></span><button aria-label="设置" data-icon="gear" id="settings"></button></div>
 </div></header>
 <main></main>
 <dialog><form method="dialog"><button class="close" aria-label="关闭">×</button></form><h2>练习设置</h2><label>英语朗读速度<select id="speed"><option value="0.65">慢速</option><option value="0.85">适中</option><option value="1">正常</option></select></label><label>点词时朗读<input type="checkbox" id="voice"></label><p>每个句子首次答对获得 10 XP。进度仅保存在当前浏览器中。</p><button id="backup">导出学习进度</button><button id="restore">导入进度</button><input type="file" accept=".json" hidden id="file"></dialog>
 <div id="notice" role="status"></div>
-<script src="lessons.js"></script><script src="voices.js"></script><script src="practice.js"></script><script src="app.js"></script>
+<script src="lessons.js"></script><script src="course.js"></script><script src="voices.js"></script><script src="practice.js"></script><script src="study.js"></script><script src="app.js"></script>
 </html>

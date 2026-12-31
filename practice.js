@@ -1,4 +1,4 @@
-const cloud=location.origin==='http://127.0.0.1:8787'
+const cloud=location.origin==='http://127.0.0.1:8787'||document.documentElement.dataset.speech==='azure'
 let selectedVoice=Object.keys(voices)[0]
 try{
   const saved=localStorage.getItem('tiaotiao-voice')

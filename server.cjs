@@ -4,8 +4,11 @@ const path=require('node:path')
 const {synth,translate}=require('./speech.cjs')
 const voices=require('./voices.js')
 const host='127.0.0.1:8787'
+const origin=process.env.SITE_ORIGIN||`http://${host}`
 const files={'index.html':'text/html','style.css':'text/css','cat.svg':'image/svg+xml','forest.svg':'image/svg+xml','lessons.js':'text/javascript','voices.js':'text/javascript','app.js':'text/javascript','practice.js':'text/javascript'}
 const cache=new Map()
+files['course.js']='text/javascript'
+files['study.js']='text/javascript'
 let active=0
 let requests=[]
 http.createServer(async(req,res)=>{
@@ -16,8 +19,11 @@ http.createServer(async(req,res)=>{
   const fail=status=>send(status,'text/plain','Speech request unavailable')
   if(req.headers.host!==host) return fail(403)
   const name=req.url==='/'?'index.html':req.url.slice(1)
-  if(req.method==='GET'&&Object.hasOwn(files,name)) return send(200,files[name],fs.readFileSync(path.join(__dirname,name)))
-  if(req.method!=='POST'||req.headers.origin!==`http://${host}`||!['api/speak','api/translate'].includes(name)) return fail(403)
+  if(req.method==='GET'&&Object.hasOwn(files,name)){
+    const file=fs.readFileSync(path.join(__dirname,name))
+    return send(200,files[name],name==='index.html'?file.toString().replace('<html ','<html data-speech="azure" '):file)
+  }
+  if(req.method!=='POST'||req.headers.origin!==origin||!['api/speak','api/translate'].includes(name)) return fail(403)
   const tts=name==='api/speak'
   if(req.headers['content-type']!==(tts?'application/json':'audio/wav')) return fail(415)
   requests=requests.filter(time=>Date.now()-time<60000)

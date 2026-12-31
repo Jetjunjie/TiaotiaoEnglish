@@ -1,9 +1,9 @@
 const sdk = require('microsoft-cognitiveservices-speech-sdk')
-const {AzureCliCredential} = require('@azure/identity')
+const {AzureCliCredential,ManagedIdentityCredential} = require('@azure/identity')
 const subscription = process.env.AZURE_SUBSCRIPTION_ID
 const region = process.env.SPEECH_REGION || 'eastus'
 const resource = `/subscriptions/${subscription}/resourceGroups/${process.env.SPEECH_GROUP}/providers/Microsoft.CognitiveServices/accounts/${process.env.SPEECH_ACCOUNT}`
-const credential = new AzureCliCredential({subscription})
+const credential = process.env.SITE_ORIGIN ? new ManagedIdentityCredential() : new AzureCliCredential({subscription})
 let cached
 async function authorization(){
   if(!subscription || !process.env.SPEECH_GROUP || !process.env.SPEECH_ACCOUNT) throw Error('Missing Azure Speech configuration')
